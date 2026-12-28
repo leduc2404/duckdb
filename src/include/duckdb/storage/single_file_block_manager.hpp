@@ -61,7 +61,8 @@ struct StorageManagerOptions {
 	//! Unique database identifier and optional encryption salt.
 	data_t db_identifier[MainHeader::DB_IDENTIFIER_LEN];
 	EncryptionOptions encryption_options;
-	//! Header prefetched during file-type detection; DatabaseHandle::Open reuses it. Empty unless opened via ATTACH.
+	//! Header prefetched during file-type detection; DatabaseHandle::Open reuses it only for non-disk files.
+	//! Empty unless opened via ATTACH.
 	PrefetchedFileData prefetched;
 };
 

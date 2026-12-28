@@ -55,8 +55,9 @@ unique_ptr<DatabaseHandle> DatabaseHandle::OpenFile(Context &context, AttachedDa
 		throw IOException("Cannot open database \"%s\" in read-only mode: database does not exist", path);
 	}
 	auto result = make_uniq<DatabaseHandle>(std::move(file_handle));
-	// Adopt the prefetched header bytes (if any) to serve the initial header reads from memory.
-	if (options.prefetched.HasHeader()) {
+	// Adopt the prefetched header bytes only for non-disk (remote) files. On-disk files are locked above, so
+	// headers must be re-read under the lock instead of serving an unlocked pre-open snapshot (#30939).
+	if (options.prefetched.HasHeader() && !result->OnDiskFile()) {
 		result->prefetched_header = options.prefetched.header;
 	}
 	return result;

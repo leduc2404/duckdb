@@ -23,8 +23,9 @@ struct DatabaseHandle {
 	explicit DatabaseHandle(unique_ptr<MemoryMappedFile> mmap_handle);
 
 	//! Open a fresh handle for the database file. A header prefix in `options.prefetched` (from file-type
-	//! detection) is adopted to serve the initial header reads from memory. With a client in `context`, the file
-	//! is opened through that client's file system, so the handle uses its settings and logger.
+	//! detection) is adopted only for non-disk files; on-disk files re-read headers after acquiring the lock.
+	//! With a client in `context`, the file is opened through that client's file system, so the handle uses
+	//! its settings and logger.
 	static unique_ptr<DatabaseHandle> Open(Context &context, AttachedDatabase &db, const string &path,
 	                                       const StorageManagerOptions &options, DatabaseOpenMode open_mode);
 	bool OnDiskFile() const;

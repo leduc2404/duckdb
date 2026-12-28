@@ -26,6 +26,7 @@ set_source_files_properties(${TEST_COMMON_CONTAINERS} PROPERTIES UNITY_GROUP
 set(TEST_COMMON_FILES
     caching_test_utils.cpp
     test_async_file_writer.cpp
+    test_database_handle_prefetch.cpp
     test_file_system.cpp
     test_external_file_cache.cpp
     test_csv_error_handler.cpp
